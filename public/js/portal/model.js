@@ -1,0 +1,24 @@
+// MODEL: app data (S), the server API client, and the billing rules (bill, status, balances).
+let S=null,U=null,page='dash',MO=CUR,RF=addm(CUR,-2),RT=CUR,tab='in',LT=null;
+/* ---- server connection (Node + MySQL) ---- */
+const TK='sb_token',API=window.SB_API||((location.protocol.startsWith('http')&&(location.port==='3000'||!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))?'/api':'http://localhost:3000/api');
+async function api(m,u,b){let t=localStorage.getItem(TK),r;
+try{r=await fetch(API+u,{method:m,headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:b?JSON.stringify(b):undefined})}catch(e){throw Error('Cannot reach the SmartBoard server. Start it with:  npm start')}
+let j=await r.json().catch(()=>({}));
+if(r.status==401&&t&&u!='/login'){localStorage.removeItem(TK);localStorage.removeItem('sb_user');U=null;S=null;tab='in';R();throw Error(j.error||'Please log in again.')}
+if(!r.ok)throw Error(j.error||'Something went wrong.');return j}
+const load=async()=>{S=await api('GET','/state')},
+go=async f=>{try{await f();await load()}catch(x){alert(x.message)}R()};
+
+const rnd=x=>Math.round(x*100)/100,
+opt=(a,s)=>a.map(([v,l])=>`<option value="${v}"${v==s?' selected':''}>${E(l)}</option>`).join(''),tag=s=>`<span class="tag ${s}">${s}</span>`,
+room=i=>S.rooms.find(r=>r.id==i),ten=i=>S.tenants.find(t=>t.id==i),act=m=>S.tenants.filter(t=>active(t,m)),
+active=(t,m)=>t.in.slice(0,7)<=m&&(!t.out||t.out.slice(0,7)>=m),reading=(r,m)=>S.readings.find(x=>x.room==r&&x.m==m),
+rate=(t,m)=>{let r=S.rates.filter(x=>x.t==t&&x.e<=m).sort((a,b)=>b.e.localeCompare(a.e))[0];return r?r.v:0},
+sm=(L,t)=>L.filter(x=>x.t==t).reduce((s,x)=>s+x.a,0),sum2=(a,k)=>rnd(a.reduce((s,x)=>s+x[1][k],0)),
+bal=(tid,k)=>{let L=S.ledger.filter(x=>x.tid==tid);return rnd(k=='adv'?sm(L,'advance')-sm(L,'apply'):sm(L,'deposit')-sm(L,'refund'))};
+function bill(t,m){let r=room(t.room),rd=reading(t.room,m),el=rd?rd.ce-rd.pe:0,wa=rd?rd.cw-rd.pw:0,er=rate('elec',m),wr=rate('water',m),
+items=[['Wi-Fi',rate('wifi',m)],['Garbage collection',rate('garbage',m)]].filter(x=>x[1]>0).concat(S.misc.filter(x=>x.room==t.room&&x.m==m).map(x=>[x.desc,x.a])),
+misc=rnd(items.reduce((s,x)=>s+x[1],0)),e=rnd(el*er),w=rnd(wa*wr),total=rnd(r.rent+e+w+misc),L=S.ledger.filter(x=>x.tid==t.id&&x.m==m),credit=sm(L,'apply'),paid=sm(L,'rent');
+return{r,rd,el,wa,e,w,er,wr,items,misc,total,credit,paid,rent:r.rent,due:Math.max(0,rnd(total-credit-paid))}}
+function status(t,m){let b=bill(t,m);return b.due<=0?'Paid':(m<CUR||(m==CUR&&new Date().getDate()>10))?'Overdue':'Unpaid'}
