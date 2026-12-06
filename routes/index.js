@@ -1,0 +1,28 @@
+// URL -> controller map. Who may call what is decided here (auth / STAFF / OWNER).
+const router = require('express').Router();
+const { auth, limiter, STAFF, OWNER } = require('../middleware/auth'), { wrap } = require('../utils/helpers');
+const Auth = require('../controllers/auth.controller'), State = require('../controllers/state.controller'), Tenant = require('../controllers/tenant.controller'),
+  Room = require('../controllers/room.controller'), Reading = require('../controllers/reading.controller'), Misc = require('../controllers/misc.controller'),
+  Payment = require('../controllers/payment.controller'), Expense = require('../controllers/expense.controller'), Rate = require('../controllers/rate.controller'), User = require('../controllers/user.controller');
+const Google = require('../controllers/google.controller');
+router.post('/login', limiter, wrap(Auth.login));
+router.post('/register', limiter, wrap(Auth.register));
+router.get('/google/config', Google.config);
+router.post('/google', limiter, wrap(Google.signin));
+router.get('/me', auth, Auth.me);
+router.get('/state', auth, wrap(State.get));
+router.post('/tenants', auth, STAFF, wrap(Tenant.create));
+router.put('/tenants/:id', auth, STAFF, wrap(Tenant.update));
+router.post('/tenants/:id/checkout', auth, STAFF, wrap(Tenant.checkout));
+router.post('/rooms', auth, OWNER, wrap(Room.create));
+router.put('/rooms/:id', auth, OWNER, wrap(Room.updateRent));
+router.post('/readings', auth, STAFF, wrap(Reading.save));
+router.post('/misc', auth, OWNER, wrap(Misc.create));
+router.delete('/misc/:id', auth, OWNER, wrap(Misc.remove));
+router.post('/payments', auth, STAFF, wrap(Payment.create));
+router.post('/expenses', auth, OWNER, wrap(Expense.create));
+router.delete('/expenses/:id', auth, OWNER, wrap(Expense.remove));
+router.post('/rates', auth, OWNER, wrap(Rate.create));
+router.put('/users/:id', auth, OWNER, wrap(User.setRole));
+router.delete('/users/:id', auth, OWNER, wrap(User.remove));
+module.exports = router;
