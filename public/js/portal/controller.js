@@ -18,5 +18,11 @@ pay:d=>api('POST','/payments',d),
 async edit(d){await api('PUT','/tenants/'+d.id,d);closeM()},
 exp:d=>api('POST','/expenses',d),
 rate:d=>api('POST','/rates',d)};
+/* Google sign-in callback: Google gives us an ID token; the server verifies it and returns our own session token. */
+async function gCb(resp){try{let d={credential:resp.credential};
+if(tab=='up'){let f=document.getElementById('rf').elements;d.r=f.r.value;d.room=f.room.value;d.code=f.code.value;
+if(d.r=='tenant'&&!d.room.trim())return alert('Enter your room number first, then press the Google button again.')}
+let x=await api('POST','/google',d);localStorage.setItem(TK,x.token);U=x.user;localStorage.setItem('sb_user',U.u);page='dash';await load();R()}
+catch(e){alert(e.message);if(/Register/.test(e.message)&&tab=='in'){tab='up';R()}}}
 function H(n,e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));(async()=>{try{await A[n](d);if(U)await load();R()}catch(x){alert(x.message)}})();return false}
 (async()=>{if(location.hash=='#register')tab='up';if(localStorage.getItem(TK)){try{U=(await api('GET','/me')).user;await load()}catch(x){U=null;S=null;localStorage.removeItem(TK);localStorage.removeItem('sb_user')}}R()})();

@@ -7,14 +7,27 @@ IK={dash:'grid',calendar:'calendar',tenants:'users',rooms:'bed',readings:'bolt',
 ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
 const mp=()=>`<label>Month<input type="month" value="${MO}" onchange="MO=this.value||CUR;R()"></label>`;
 const LOGO='<img class="lgi" src="Images/smartboard.logo.png" alt="SmartBoard" onerror="this.outerHTML=\'<b class=lgt>Smart<i>Board</i></b>\'">';
+/* ---- Google sign-in (Google Identity Services). The client ID comes from the server (GOOGLE_CLIENT_ID env var). ---- */
+let GCID=null,gInit=false;
+const GB=t=>`<div class="gw" hidden><div style="display:flex;align-items:center;gap:10px;margin:4px 0 12px;color:var(--mut);font-size:11px"><i style="flex:1;height:1px;background:var(--b)"></i>${t}<i style="flex:1;height:1px;background:var(--b)"></i></div><div class="gbtn" style="display:flex;justify-content:center;min-height:44px"></div></div>`;
+async function gBtns(){
+if(GCID===null){GCID='';try{GCID=(await api('GET','/google/config')).clientId||''}catch(e){}}
+if(!GCID||U)return;
+const draw=()=>{if(!gInit){google.accounts.id.initialize({client_id:GCID,callback:gCb});gInit=true}
+document.querySelectorAll('.gw').forEach(w=>w.hidden=false);
+document.querySelectorAll('.gbtn').forEach(e=>google.accounts.id.renderButton(e,{theme:'outline',size:'large',shape:'rectangular',text:tab=='in'?'signin_with':'signup_with',logo_alignment:'center',width:Math.min(400,Math.max(200,e.clientWidth||340))}))};
+if(window.google&&google.accounts&&google.accounts.id)return draw();
+if(!document.getElementById('gsi')){let sc=document.createElement('script');sc.id='gsi';sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=draw;document.head.appendChild(sc)}}
 function authView(){$('#app').innerHTML=`<div class="auth"><div class="ah"><div class="logo" style="padding:0"><span class="bm lg" style="width:170px;height:170px;border-radius:50%;border:3px solid #ffffff30;box-shadow:0 12px 40px #0000004d"></span></div><h1>Run your boarding house without the paperwork</h1><p>Track tenants, bill electricity and water automatically, and see every payment in one place.</p><div><span class="pl">Tenant tracking</span><span class="pl">Utility auto-billing</span><span class="pl">Financial ledger</span></div></div>
 <div class="af"><div class="card"><h2>${tab=='in'?'Welcome back':'Create your account'}</h2><p class="mut">${tab=='in'?'Log in to manage your boarding house.':'Register as a tenant, staff member, or owner.'}</p><p class="mut"><a href="index.html" style="color:var(--forest)">← Back to main menu</a></p>
 <div class="tabs"><button class="${tab=='in'?'on':''}" onclick="tab='in';R()">Log in</button><button class="${tab=='up'?'on':''}" onclick="tab='up';R()">Register</button></div>
 ${tab=='in'?`<form class="col" onsubmit="return H('login',event)"><label>Username<input name="u" required autofocus></label><label>Password<input name="p" type="password" required></label><button>Log in</button></form>
+${GB('or')}
 ${/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'<p class="mut">Demo accounts: owner / owner123, staff / staff123, tenant / tenant123</p>':''}`:
-`<form class="col" onsubmit="return H('reg',event)"><label>Full name<input name="n" required></label><label>Username<input name="u" required></label><label>Password (6+ characters)<input name="p" type="password" minlength="6" required></label><label>Confirm password<input name="p2" type="password" required></label>
-<label>I am a<select name="r" onchange="$('#x1').hidden=this.value!='tenant';$('#x2').hidden=this.value=='tenant'"><option value="tenant">Tenant</option><option value="staff">Staff / caretaker</option><option value="owner">Owner / admin</option></select></label>
-<label id="x1">Your room number<input name="room"></label><label id="x2" hidden>Staff / owner access code<input name="code"></label><button>Create account</button></form>${/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'<p class="mut">Demo access code for staff and owner: SMART2026</p>':''}`}</div></div></div>`}
+`<form id="rf" class="col" onsubmit="return H('reg',event)"><label>I am a<select name="r" onchange="$('#x1').hidden=this.value!='tenant';$('#x2').hidden=this.value=='tenant'"><option value="tenant">Tenant</option><option value="staff">Staff / caretaker</option><option value="owner">Owner / admin</option></select></label>
+<label id="x1">Your room number<input name="room"></label><label id="x2" hidden>Staff / owner access code<input name="code"></label>
+${GB('or fill in your details')}
+<label>Full name<input name="n" required></label><label>Username<input name="u" required></label><label>Password (6+ characters)<input name="p" type="password" minlength="6" required></label><label>Confirm password<input name="p2" type="password" required></label><button>Create account</button></form>${/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'<p class="mut">Demo access code for staff and owner: SMART2026</p>':''}`}</div></div></div>`;gBtns()}
 function R(){if(!U)return authView();document.body.classList.remove('so');let nv=NAV[U.r];if(!nv.some(x=>x[0]==page))page=nv[0][0];let own=U.r=='owner',od=own?act(CUR).filter(t=>status(t,CUR)=='Overdue').length:0,cur=nv.find(x=>x[0]==page),fn=(U.n||'').split(' ')[0],hr=new Date().getHours(),gr=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',dl=new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
 $('#app').innerHTML=`<div class="app"><aside class="sidebar"><div class="brand"><span class="bm"></span><div><strong>SmartBoard</strong><small>BOARDING HOUSE</small></div></div>
 <nav><p class="nav-label">WORKSPACE</p>${nv.map(([k,l])=>`<a class="${k==page?'on':''}" onclick="page='${k}';R()">${ic(IK[k])}<span>${l}</span></a>`).join('')}</nav>
