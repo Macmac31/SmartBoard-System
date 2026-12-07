@@ -9,7 +9,9 @@ CREATE TABLE IF NOT EXISTS rooms (
   id        INT AUTO_INCREMENT PRIMARY KEY,
   room_no   VARCHAR(20)   NOT NULL UNIQUE,
   floor     TINYINT UNSIGNED NOT NULL DEFAULT 1,
-  rent      DECIMAL(10,2) NOT NULL
+  rent      DECIMAL(10,2) NOT NULL,
+  capacity  TINYINT UNSIGNED NOT NULL DEFAULT 1,          -- beds: how many people can live in the room
+  rent_mode ENUM('person','room') NOT NULL DEFAULT 'person'  -- 'person' = rent is per person, 'room' = one price split equally
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS tenants (

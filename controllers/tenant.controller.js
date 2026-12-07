@@ -6,7 +6,6 @@ exports.create = async (req, res) => {
   if (!n) throw bad('Enter the tenant name.');
   if (!isDate(b.in)) throw bad('Enter a valid move-in date.');
   if (!(await Room.exists(room))) throw bad('Choose a room.');
-  if (await Tenant.roomOccupied(room)) throw bad('That room is already occupied.');
   const dep = b.dep === '' || b.dep == null ? 0 : money(b.dep, 'Deposit'), adv = b.adv === '' || b.adv == null ? 0 : money(b.adv, 'Advance');
   res.status(201).json({ id: await Tenant.checkIn(n, String(b.ph || ''), String(b.em || ''), room, b.in, dep, adv) });
 };

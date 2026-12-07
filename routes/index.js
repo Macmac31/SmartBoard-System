@@ -15,7 +15,7 @@ router.post('/tenants', auth, STAFF, wrap(Tenant.create));
 router.put('/tenants/:id', auth, STAFF, wrap(Tenant.update));
 router.post('/tenants/:id/checkout', auth, STAFF, wrap(Tenant.checkout));
 router.post('/rooms', auth, OWNER, wrap(Room.create));
-router.put('/rooms/:id', auth, OWNER, wrap(Room.updateRent));
+router.put('/rooms/:id', auth, OWNER, wrap(Room.update));
 router.post('/readings', auth, STAFF, wrap(Reading.save));
 router.post('/misc', auth, OWNER, wrap(Misc.create));
 router.delete('/misc/:id', auth, OWNER, wrap(Misc.remove));

@@ -18,8 +18,9 @@ exports.register = async (req, res) => {
   if (await User.usernameTaken(u)) throw bad('That username is taken. Choose another.');
   let tid = null;
   if (r === 'tenant') {
-    const t = await Tenant.activeInRoomNo(String(b.room || '').trim());
-    if (!t) throw bad('No tenant is checked in to that room. Ask the owner to check you in first.');
+    const t = await Tenant.findForRegistration(String(b.room || '').trim(), n);
+    if (!t) throw bad('No tenant in that room matches that room number and full name. Use your name exactly as the owner entered it at check-in (the owner must check you in first).');
+    if (await User.tenantTaken(t.id)) throw bad('That tenant already has an account. Ask the owner if you need it removed or reset.');
     tid = t.id;
   } else if (b.code !== STAFF_CODE) throw bad('Wrong staff / owner access code.');
   const id = await User.create(u, await bcrypt.hash(b.p, 10), n, r, tid);

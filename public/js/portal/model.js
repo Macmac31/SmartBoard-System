@@ -14,11 +14,15 @@ const rnd=x=>Math.round(x*100)/100,
 opt=(a,s)=>a.map(([v,l])=>`<option value="${v}"${v==s?' selected':''}>${E(l)}</option>`).join(''),tag=s=>`<span class="tag ${s}">${s}</span>`,
 room=i=>S.rooms.find(r=>r.id==i),ten=i=>S.tenants.find(t=>t.id==i),act=m=>S.tenants.filter(t=>active(t,m)),
 active=(t,m)=>t.in.slice(0,7)<=m&&(!t.out||t.out.slice(0,7)>=m),reading=(r,m)=>S.readings.find(x=>x.room==r&&x.m==m),
+heads=(rid,m)=>S.stays.filter(x=>x.room==rid&&x.in.slice(0,7)<=m&&(!x.out||x.out.slice(0,7)>=m)).length,   // people living in a room that month
 rate=(t,m)=>{let r=S.rates.filter(x=>x.t==t&&x.e<=m).sort((a,b)=>b.e.localeCompare(a.e))[0];return r?r.v:0},
 sm=(L,t)=>L.filter(x=>x.t==t).reduce((s,x)=>s+x.a,0),sum2=(a,k)=>rnd(a.reduce((s,x)=>s+x[1][k],0)),
 bal=(tid,k)=>{let L=S.ledger.filter(x=>x.tid==tid);return rnd(k=='adv'?sm(L,'advance')-sm(L,'apply'):sm(L,'deposit')-sm(L,'refund'))};
-function bill(t,m){let r=room(t.room),rd=reading(t.room,m),el=rd?rd.ce-rd.pe:0,wa=rd?rd.cw-rd.pw:0,er=rate('elec',m),wr=rate('water',m),
-items=[['Wi-Fi',rate('wifi',m)],['Garbage collection',rate('garbage',m)]].filter(x=>x[1]>0).concat(S.misc.filter(x=>x.room==t.room&&x.m==m).map(x=>[x.desc,x.a])),
-misc=rnd(items.reduce((s,x)=>s+x[1],0)),e=rnd(el*er),w=rnd(wa*wr),total=rnd(r.rent+e+w+misc),L=S.ledger.filter(x=>x.tid==t.id&&x.m==m),credit=sm(L,'apply'),paid=sm(L,'rent');
-return{r,rd,el,wa,e,w,er,wr,items,misc,total,credit,paid,rent:r.rent,due:Math.max(0,rnd(total-credit-paid))}}
+function bill(t,m){let r=room(t.room),n=Math.max(1,heads(t.room,m)),rd=reading(t.room,m),el=rd?rd.ce-rd.pe:0,wa=rd?rd.cw-rd.pw:0,er=rate('elec',m),wr=rate('water',m),
+/* Shared rooms: electricity, water and one-off room charges are split equally between the people living there that month.
+   Wi-Fi and garbage are charged per person. Rent is per person, or the room price split equally (room.mode). */
+items=[['Wi-Fi',rate('wifi',m),n>1?'per person':''],['Garbage collection',rate('garbage',m),n>1?'per person':'']].filter(x=>x[1]>0).concat(S.misc.filter(x=>x.room==t.room&&x.m==m).map(x=>[x.desc,rnd(x.a/n),n>1?`${P(x.a)} ÷ ${n} people`:''])),
+misc=rnd(items.reduce((s,x)=>s+x[1],0)),eT=rnd(el*er),wT=rnd(wa*wr),e=rnd(eT/n),w=rnd(wT/n),rent=r.mode=='room'?rnd(r.rent/n):r.rent,total=rnd(rent+e+w+misc),
+L=S.ledger.filter(x=>x.tid==t.id&&x.m==m),credit=sm(L,'apply'),paid=sm(L,'rent');
+return{r,n,rd,el,wa,e,w,eT,wT,er,wr,items,misc,total,credit,paid,rent,due:Math.max(0,rnd(total-credit-paid))}}
 function status(t,m){let b=bill(t,m);return b.due<=0?'Paid':(m<CUR||(m==CUR&&new Date().getDate()>10))?'Overdue':'Unpaid'}
