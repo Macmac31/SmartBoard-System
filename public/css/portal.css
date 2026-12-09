@@ -94,3 +94,30 @@ body.so .sidebar{transform:none}body.so .backdrop{display:block;position:fixed;i
 .sb-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font:400 11px/1 "DM Sans",Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,238,231,.35);opacity:0;transition:opacity .6s 1s ease;animation:sbBob 1.8s ease-in-out infinite}
 #sb-p2.show .sb-hint{opacity:1}
 @keyframes sbBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* ===== Motion (dashboard and portal) ===== */
+@keyframes sbUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sbGrow{from{width:0}}
+@keyframes sbScale{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes sbFade{from{opacity:0}to{opacity:1}}
+@keyframes sbRing{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}93%{transform:rotate(8deg)}96%{transform:rotate(-4deg)}}
+@keyframes sbBadge{0%{box-shadow:0 0 0 0 #cf6a5566}70%{box-shadow:0 0 0 8px #cf6a5500}100%{box-shadow:0 0 0 0 #cf6a5500}}
+/* when you open a page, its parts rise in one after another (added by pgFx() in view.js only when the page changes) */
+.wrap.pgin>*{animation:sbUp .55s cubic-bezier(.2,.7,.2,1) backwards}
+.wrap.pgin>*:nth-child(2){animation-delay:.06s}.wrap.pgin>*:nth-child(3){animation-delay:.12s}.wrap.pgin>*:nth-child(4){animation-delay:.18s}.wrap.pgin>*:nth-child(5){animation-delay:.24s}.wrap.pgin>*:nth-child(n+6){animation-delay:.3s}
+.wrap.pgin .grid>.stat{animation:sbUp .55s cubic-bezier(.2,.7,.2,1) backwards}
+.wrap.pgin .grid>.stat:nth-child(1){animation-delay:.1s}.wrap.pgin .grid>.stat:nth-child(2){animation-delay:.18s}.wrap.pgin .grid>.stat:nth-child(3){animation-delay:.26s}.wrap.pgin .grid>.stat:nth-child(4){animation-delay:.34s}.wrap.pgin .grid>.stat:nth-child(n+5){animation-delay:.42s}
+.wrap.pgin .bar,.wrap.pgin .seg>*{animation:sbGrow .9s .3s cubic-bezier(.2,.7,.2,1) backwards}
+.wrap.pgin .dn{animation:sbScale .8s .25s cubic-bezier(.2,.7,.2,1) backwards}
+.stat{transition:transform .25s,box-shadow .25s,border-color .25s}.stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px #25352f14;border-color:#d3d9d5}
+.mi{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.stat:hover .mi{transform:scale(1.1) rotate(-4deg)}
+.sidebar nav a{transition:background .2s,color .2s,transform .2s}.sidebar nav a:not(.on):hover{transform:translateX(3px)}
+.sidebar a svg{transition:transform .25s}.sidebar a:hover svg{transform:scale(1.12)}
+.profile{transition:opacity .2s}.profile:hover{opacity:.85}.av{transition:transform .25s,box-shadow .25s}.profile:hover .av,.hd .av:hover{transform:scale(1.08);box-shadow:0 0 0 3px #315f5326}
+.bell:has(b) svg{transform-origin:50% 0;animation:sbRing 6s ease-in-out infinite}.bell b{animation:sbBadge 2.2s infinite}
+button:active:not(:disabled){transform:scale(.97)}
+tr td{transition:background .15s}
+.tag{transition:transform .2s}tr:hover .tag{transform:scale(1.05)}
+#m:not(:empty){animation:sbFade .2s ease}.mb{animation:sbScale .28s cubic-bezier(.2,.7,.2,1)}
+body>div[role=status]{animation:sbUp .3s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}

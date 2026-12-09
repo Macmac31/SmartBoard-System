@@ -83,3 +83,37 @@ dialog{border:0;padding:0;width:min(720px,94vw);max-height:90vh;background:var(-
 .music-player__toggle-thumb{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
 .music-player__toggle input:checked+.music-player__toggle-track .music-player__toggle-thumb{transform:translateX(16px)}
 @media(max-width:640px){.music-player{right:auto;left:16px;bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(100vw - 120px)}.music-player__sub{display:none}}
+
+/* ===== Motion (main menu) =====
+   Hidden start states only exist under html.fx, which index.html sets only when JS runs and motion is allowed. */
+header.sc{height:76px;box-shadow:0 10px 30px #18352f1a}
+header{transition:height .35s,box-shadow .35s,background .4s,color .4s}
+.lg .crest{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}.lg:hover .crest{transform:rotate(360deg)}
+#sp{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--t);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+.go svg,.ar svg{transition:transform .3s}.go:hover svg{transform:translateX(6px)}.ar:hover svg{transform:translateX(5px)}
+.b1,.b2,.bt,.go{transition:background .3s,color .3s,transform .2s,box-shadow .3s}.b1:hover,.go:hover{transform:translateY(-2px);box-shadow:0 10px 24px #ad6a4540}.b1:active,.b2:active,.bt:active,.go:active{transform:scale(.98)}
+.rc .pr .eb{transition:letter-spacing .3s}.rc:hover .pr .eb{letter-spacing:.3em}
+.pc span{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pc:hover span{transform:translateY(-8px)}
+.rc h3{transition:color .3s}.rc:hover h3{color:var(--t)}
+@keyframes sbRing2{0%{box-shadow:0 8px 24px #0003,0 0 0 0 #ad6a4566}70%{box-shadow:0 8px 24px #0003,0 0 0 14px #ad6a4500}100%{box-shadow:0 8px 24px #0003,0 0 0 0 #ad6a4500}}
+#fb{animation:sbRing2 2.8s infinite}
+
+/* entrance after the intro */
+.fx .hero .ey,.fx .hero .ln,.fx .hero p.d,.fx .hero .hb,.fx .music-player{opacity:0;transform:translateY(34px)}
+.fx .hero .ln{filter:blur(8px)}
+.fx .hi{clip-path:inset(0 0 100% 0)}.fx .hi video{transform:scale(1.1)}
+.fx.fxgo .hero .ey,.fx.fxgo .hero .ln,.fx.fxgo .hero p.d,.fx.fxgo .hero .hb,.fx.fxgo .music-player{opacity:1;transform:none;filter:none;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.fx.fxgo .hero .ey{transition-delay:.1s}.fx.fxgo .hero h1 .ln:first-child{transition-delay:.25s}.fx.fxgo .hero h1 em.ln{transition-delay:.42s}.fx.fxgo .hero p.d{transition-delay:.6s}.fx.fxgo .hero .hb{transition-delay:.75s}.fx.fxgo .music-player{transition-delay:1.2s}
+.fx.fxgo .hi{clip-path:inset(0);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1) .15s}.fx.fxgo .hi video{transform:none;transition:transform 2.6s cubic-bezier(.2,.7,.2,1) .15s}
+
+/* reveal on scroll */
+.fx .rv{opacity:0;transform:translateY(38px)}
+.fx .rv.in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+
+/* full-screen menu: links rise in one after another */
+.fx #mm .mi,.fx #mm .ma{opacity:0;transform:translateY(30px);transition:opacity .35s,transform .35s}
+.fx body.mo #mm .mi,.fx body.mo #mm .ma{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.fx body.mo #mm .mi:nth-child(1){transition-delay:.3s}.fx body.mo #mm .mi:nth-child(2){transition-delay:.38s}.fx body.mo #mm .mi:nth-child(3){transition-delay:.46s}.fx body.mo #mm .mi:nth-child(4){transition-delay:.54s}.fx body.mo #mm .mi:nth-child(5){transition-delay:.62s}.fx body.mo #mm .ma{transition-delay:.7s}
+#mm .mi{position:relative}#mm .mi:after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--t2);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}#mm .mi:hover:after{transform:scaleX(1)}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -1,10 +1,7 @@
--- Upgrade an EXISTING SmartBoard database for "My profile" (contact info + profile pictures).
--- Run each statement once. "Duplicate column name" means that part was already done.
-ALTER TABLE users ADD COLUMN phone VARCHAR(40) NULL;
-ALTER TABLE users ADD COLUMN email VARCHAR(120) NULL;
-CREATE TABLE IF NOT EXISTS user_avatars (
-  user_id     INT NOT NULL PRIMARY KEY,
-  image       MEDIUMTEXT NOT NULL,
-  updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
+-- Upgrade an EXISTING SmartBoard database so a room can hold several people.
+-- MySQL Workbench: connect to your database, select it (double-click it in the left list), open this file and click the lightning bolt.
+-- Safe to run once. If it says "Duplicate column name", the upgrade was already done.
+-- Existing rooms stay exactly as they were: 1 bed, rent per person.
+ALTER TABLE rooms
+  ADD COLUMN capacity  TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  ADD COLUMN rent_mode ENUM('person','room') NOT NULL DEFAULT 'person';
