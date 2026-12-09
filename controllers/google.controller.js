@@ -13,7 +13,7 @@ exports.signin = async (req, res) => {
   catch (e) { throw bad('Google sign-in failed. Please try again.', 401); }
   if (!p.email_verified) throw bad('Your Google email is not verified.', 401);
   const u = 'g.' + p.sub, row = await User.findAuthByUsername(u);
-  if (row) return res.json({ token: sign(row.id), user: await User.findById(row.id) });   // returning user
+  if (row) return res.json({ token: sign(row.id), user: await User.profile(row.id) });   // returning user
   // New user: only allowed from the Register tab (it sends a role).
   const b = req.body, r = b.r;
   if (!r) throw bad('No SmartBoard account is linked to this Google account yet. Use the Register tab to sign up with Google.', 404);
@@ -28,5 +28,5 @@ exports.signin = async (req, res) => {
   const name = String(b.n || p.name || p.email || 'Google user').trim().slice(0, 120);   // the name typed on the form wins
   const unusable = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 10);   // Google users never log in with a password
   const id = await User.create(u, unusable, name, r, tid);
-  res.status(201).json({ token: sign(id), user: await User.findById(id) });
+  res.status(201).json({ token: sign(id), user: await User.profile(id) });
 };

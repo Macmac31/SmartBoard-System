@@ -11,6 +11,7 @@ module.exports = {
   exists: async id => (await q('SELECT 1 FROM tenants WHERE id=?', [id])).length > 0,
   roomOf: async id => (await q('SELECT room_id FROM tenants WHERE id=?', [id]))[0],
   activeInRoomNo: async no => (await q('SELECT t.id FROM tenants t JOIN rooms r ON r.id=t.room_id WHERE r.room_no=? AND t.move_out IS NULL', [no]))[0],
+  setPhone: (id, phone) => q('UPDATE tenants SET phone=? WHERE id=?', [phone, id]),   // a tenant who edits their number on My profile updates the owner's record too
   headcount: async room => (await q('SELECT COUNT(*) n FROM tenants WHERE room_id=? AND move_out IS NULL', [room]))[0].n,
   stays: room => room == null ? q(STAYS + ' ORDER BY id') : q(STAYS + ' WHERE room_id=? ORDER BY id', [room]),
   // Registration: a tenant is found by room number + full name (a room can hold several people).

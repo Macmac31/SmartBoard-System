@@ -6,6 +6,7 @@ app.set('trust proxy', 1);                                   // hosts put a prox
 app.use(helmet({ contentSecurityPolicy: false }));
 if (!PROD) app.use(cors());                                  // local dev (e.g. VS Code Live Server)
 else if (E.CORS_ORIGIN) app.use(cors({ origin: E.CORS_ORIGIN.split(',') }));
+app.use('/api/profile/avatar', express.json({ limit: '300kb' }));   // profile pictures (about 30 KB) need more room than the 100 KB default
 app.use(express.json({ limit: '100kb' }));
 app.get('/healthz', (req, res) => res.send('ok'));
 app.use(express.static(path.join(__dirname, 'public')));     // the VIEW: public/index.html, portal.html, css/, js/

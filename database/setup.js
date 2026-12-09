@@ -13,6 +13,8 @@ const E = process.env, empty = process.argv.includes('--empty') || E.NODE_ENV ==
   await c.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8').replace(/^\s*CREATE DATABASE[^;]*;/im, '').replace(/^\s*USE [^;]*;/im, ''));
   const [cols] = await c.query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME='rooms'", [DB]);   // upgrade older databases (shared rooms)
   if (!cols.some(x => x.COLUMN_NAME === 'capacity')) { await c.query("ALTER TABLE rooms ADD COLUMN capacity TINYINT UNSIGNED NOT NULL DEFAULT 1, ADD COLUMN rent_mode ENUM('person','room') NOT NULL DEFAULT 'person'"); console.log('Upgraded rooms table: shared rooms enabled.'); }
+  const [ucols] = await c.query("SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=? AND TABLE_NAME='users'", [DB]);   // upgrade older databases (My profile)
+  if (!ucols.some(x => x.COLUMN_NAME === 'phone')) { await c.query('ALTER TABLE users ADD COLUMN phone VARCHAR(40) NULL'); await c.query('ALTER TABLE users ADD COLUMN email VARCHAR(120) NULL'); console.log('Upgraded users table: contact info enabled.'); }
   console.log('Tables ready in database "' + DB + '".');
   const [[{ n }]] = await c.query('SELECT COUNT(*) n FROM rooms');
   if (empty) { console.log('Skipped demo data (--empty).'); return c.end(); }

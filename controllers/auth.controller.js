@@ -6,7 +6,7 @@ exports.login = async (req, res) => {
   const u = String(req.body.u || '').trim().toLowerCase(), p = String(req.body.p || '');
   const row = await User.findAuthByUsername(u);
   if (!row || !(await bcrypt.compare(p, row.password_hash))) throw bad('Wrong username or password.', 401);
-  res.json({ token: sign(row.id), user: await User.findById(row.id) });
+  res.json({ token: sign(row.id), user: await User.profile(row.id) });
 };
 exports.register = async (req, res) => {
   const b = req.body, u = String(b.u || '').trim().toLowerCase(), n = String(b.n || '').trim(), r = b.r;
@@ -15,6 +15,7 @@ exports.register = async (req, res) => {
   if (String(b.p || '').length < 6) throw bad('Password must be at least 6 characters.');
   if (b.p !== b.p2) throw bad('Passwords do not match.');
   if (!['tenant', 'staff', 'owner'].includes(r)) throw bad('Choose a valid role.');
+  if (u.startsWith('g.')) throw bad('That username is not allowed. Choose another.');   // "g." is reserved for Google accounts, so nobody can pre-claim one
   if (await User.usernameTaken(u)) throw bad('That username is taken. Choose another.');
   let tid = null;
   if (r === 'tenant') {
@@ -24,6 +25,6 @@ exports.register = async (req, res) => {
     tid = t.id;
   } else if (b.code !== STAFF_CODE) throw bad('Wrong staff / owner access code.');
   const id = await User.create(u, await bcrypt.hash(b.p, 10), n, r, tid);
-  res.status(201).json({ token: sign(id), user: await User.findById(id) });
+  res.status(201).json({ token: sign(id), user: await User.profile(id) });
 };
-exports.me = (req, res) => res.json({ user: req.user });
+exports.me = async (req, res) => res.json({ user: await User.profile(req.user.id) });

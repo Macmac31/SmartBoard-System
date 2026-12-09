@@ -33,8 +33,17 @@ CREATE TABLE IF NOT EXISTS users (
   full_name      VARCHAR(120) NOT NULL,
   role           ENUM('owner','staff','tenant') NOT NULL,
   tenant_id      INT NULL,                               -- links a tenant login to a tenant record
+  phone          VARCHAR(40)  NULL,                      -- contact info the user edits on My profile
+  email          VARCHAR(120) NULL,
   created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS user_avatars (               -- profile pictures (kept in the database; resized to 256x256 JPEG by the browser)
+  user_id     INT NOT NULL PRIMARY KEY,
+  image       MEDIUMTEXT NOT NULL,                       -- a data URL: data:image/jpeg;base64,...
+  updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS ledger (                     -- every payment, deposit, advance, refund
