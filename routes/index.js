@@ -30,5 +30,6 @@ router.post('/expenses', auth, OWNER, wrap(Expense.create));
 router.delete('/expenses/:id', auth, OWNER, wrap(Expense.remove));
 router.post('/rates', auth, OWNER, wrap(Rate.create));
 router.put('/users/:id', auth, OWNER, wrap(User.setRole));
+router.put('/users/:id/password', auth, OWNER, limiter, wrap(User.resetPassword));   // owner sets a new password for a staff / tenant who forgot theirs
 router.delete('/users/:id', auth, OWNER, wrap(User.remove));
 module.exports = router;
