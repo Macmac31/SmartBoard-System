@@ -211,3 +211,19 @@ body{font-size:14.5px}
 .side-min[data-theme=dark] .tsw::before{top:56px}
 .side-min .sidebar .brand{padding:8px 0}
 @media(prefers-reduced-motion:reduce){.tsw::before,.tsw svg{transition:none}}
+
+/* Header: appearance controls only */
+.hc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-left:auto}
+.seg{display:flex;gap:6px;align-items:center;padding:5px;border:1px solid var(--b);border-radius:99px}
+#app .seg .hl,#app .seg .hk,#app .fxb{display:flex;gap:7px;align-items:center;border-radius:99px;background:transparent;color:var(--mut);border:0;box-shadow:none;padding:8px 14px}
+:root[data-theme=light] #app .seg .hl,:root[data-theme=dark] #app .seg .hk{background:var(--ink);color:var(--surface)}
+#app .seg .sw{width:24px;height:24px}
+#app .fxb{border:1px solid var(--b);color:var(--ink)}
+.fxb i{width:30px;height:18px;border-radius:99px;background:var(--b);position:relative}
+.fxb i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.fxb[aria-pressed=true] i{background:var(--accent)}.fxb[aria-pressed=true] i::after{left:14px}
+@media(max-width:900px){#app .hd{height:auto;min-height:62px;flex-wrap:wrap;padding:8px 10px;border-radius:20px}.hc{width:100%;justify-content:center}}
+/* Hover effects switched off */
+:root[data-fx=off] :is(button,.stat,.sidebar a,.sidebar a svg,.stat .mi,tr .tag,.pl):hover{transform:none!important}
+:root[data-fx=off] :is(.card,.stat):hover{box-shadow:0 1px 2px #1b2d260a}
+:root[data-fx=off] .stat::after,:root[data-fx=off] .af form button::after{display:none}
