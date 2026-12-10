@@ -6,7 +6,7 @@ h1,h2,h3{font-family:Manrope,"DM Sans",sans-serif;font-weight:600;margin:0 0 10p
 svg{flex:none}
 .app{display:flex;min-height:100vh}
 .sidebar{width:236px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;padding:26px 16px 18px;background:#fafaf8;border-right:1px solid var(--b);z-index:30;transition:transform .25s ease}
-.bm{display:block;width:36px;height:36px;flex:none;border-radius:10px;background:url(../Images/smartboard.logo.png) 52% 27%/270% #2c4430}.bm.sm{width:35px;height:35px;border-radius:7px}
+.bm{display:block;width:36px;height:36px;flex:none;border-radius:50%;background:url(../Images/smartboard1.logo.png) center/104% no-repeat}.bm.sm{width:35px;height:35px;border-radius:50%}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}.brand strong{display:block;font:700 17px/1 Manrope,sans-serif;letter-spacing:-.3px}.brand small{display:block;margin-top:6px;font-size:8px;letter-spacing:1.5px;color:#8a928f}
 .nav-label{margin:0 12px 10px;font-size:9px;font-weight:700;letter-spacing:1.3px;color:#a2aaa6}
 .sidebar nav{flex:1}

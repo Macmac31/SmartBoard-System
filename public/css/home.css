@@ -4,7 +4,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .serif,h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500}.mono{font-family:"DM Mono",monospace}
 .eb{font-weight:600;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
 header{position:fixed;inset:0 0 auto;z-index:40;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:var(--iv);border-bottom:1px solid #18352f33;transition:background .4s,color .4s}
-.lg{display:flex;align-items:center;gap:12px;line-height:1}.crest{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;background:url(../Images/smartboard.logo.png) 52% 27%/270% #2c4430}.lg b{display:block;font:500 20px "Playfair Display",serif;letter-spacing:.08em}.lg small{display:block;font-size:9px;letter-spacing:.42em;margin-top:5px}
+.lg{display:flex;align-items:center;gap:12px;line-height:1}.crest{width:42px;height:42px;border-radius:50%;background:url(../Images/smartboard1.logo.png) center/104% no-repeat}.lg b{display:block;font:500 20px "Playfair Display",serif;letter-spacing:.08em}.lg small{display:block;font-size:9px;letter-spacing:.42em;margin-top:5px}
 .hr{display:flex;align-items:center;gap:14px}.tl{opacity:.8}.tl:hover{opacity:1}
 .bt{display:flex;align-items:center;gap:12px;height:44px;padding:0 20px;border:1px solid #18352f59;transition:.3s}.bt:hover{background:var(--g);color:#fff}
 .mt{display:flex;align-items:center;gap:12px;height:44px;padding:0 4px}.bars{position:relative;width:28px;height:16px}.bars u{position:absolute;left:0;width:28px;height:1px;background:currentColor;transition:transform .3s}.bars u:first-child{top:4px}.bars u:last-child{bottom:4px}
