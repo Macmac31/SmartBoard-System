@@ -10,6 +10,7 @@ exports.get = async (req, res) => {
     const me = await Tenant.roomOf(u.tid), rid = me ? me.room_id : 0;
     [S.tenants, S.rooms, S.ledger, S.readings, S.misc, S.stays] = await Promise.all([Tenant.byId(u.tid), Room.byId(rid), Ledger.forTenant(u.tid), Reading.forRoom(rid), Misc.forRoom(rid), Tenant.stays(rid)]);   // stays = move-in/out dates of everyone in the room (no names), so shared bills split correctly
   }
+  if (u.r !== 'tenant') S.pending = await User.pending();
   S.rates = await Rate.all();
   if (u.r === 'owner') { S.users = await User.all(); S.exp = await Expense.all(); }
   res.json(S);

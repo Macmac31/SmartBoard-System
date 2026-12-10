@@ -9,6 +9,8 @@ module.exports = {
   setPassword: (id, hash) => q('UPDATE users SET password_hash=? WHERE id=?', [hash, id]),
   setAvatar: (id, img) => q('INSERT INTO user_avatars (user_id, image) VALUES (?,?) ON DUPLICATE KEY UPDATE image=VALUES(image)', [id, img]),
   removeAvatar: id => q('DELETE FROM user_avatars WHERE user_id=?', [id]),
+  pending: () => q("SELECT id, username u, full_name n, phone, email FROM users WHERE role='tenant' AND tenant_id IS NULL ORDER BY id"),
+  link: (id, tid) => q("UPDATE users SET tenant_id=? WHERE id=? AND role='tenant' AND tenant_id IS NULL", [tid, id]),
   findById: async id => (await q(USER + ' WHERE id=?', [id]))[0],
   all: () => q(PROFILE + ' ORDER BY u.id'),   // owner only: includes contact details and picture
   findAuthByUsername: async u => (await q('SELECT id, password_hash FROM users WHERE username=?', [u]))[0],

@@ -16,6 +16,8 @@ router.put('/profile/avatar', auth, wrap(Profile.avatar));
 router.delete('/profile/avatar', auth, wrap(Profile.removeAvatar));
 router.get('/state', auth, wrap(State.get));
 router.post('/tenants', auth, STAFF, wrap(Tenant.create));
+router.post('/pending/:uid', auth, STAFF, wrap(Tenant.verify));
+router.delete('/pending/:uid', auth, STAFF, wrap(Tenant.reject));
 router.put('/tenants/:id', auth, STAFF, wrap(Tenant.update));
 router.post('/tenants/:id/checkout', auth, STAFF, wrap(Tenant.checkout));
 router.post('/rooms', auth, OWNER, wrap(Room.create));
