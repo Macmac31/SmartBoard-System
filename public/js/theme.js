@@ -24,3 +24,20 @@ document.addEventListener('DOMContentLoaded',function(){new MutationObserver(mou
 // soft light that follows the mouse on the stat cards
 document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.stat');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 })();
+
+// collapse / expand the sidebar, and remember the choice
+(function(){
+var H=document.documentElement,K='sb_side';
+try{H.classList.toggle('side-min',localStorage.getItem(K)=='1')}catch(e){}
+function mount(){
+  var box=document.querySelector('.sidebar .sb-bottom');
+  if(!box||box.querySelector('.cl'))return;
+  document.querySelectorAll('.sidebar a').forEach(function(a){var t=a.querySelector('span');if(t)a.title=t.textContent});
+  var b=document.createElement('button');b.type='button';b.className='cl';
+  b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg><span>Collapse</span>';
+  function label(){var m=H.classList.contains('side-min');b.title=m?'Expand sidebar':'Collapse sidebar';b.setAttribute('aria-label',b.title)}
+  b.onclick=function(){var m=H.classList.toggle('side-min');try{localStorage.setItem(K,m?'1':'0')}catch(e){}label()};
+  label();box.insertBefore(b,box.querySelector('.help-card'));
+}
+document.addEventListener('DOMContentLoaded',function(){new MutationObserver(mount).observe(document.getElementById('app'),{childList:true});mount()});
+})();
