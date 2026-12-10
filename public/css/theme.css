@@ -74,3 +74,11 @@ body{font-size:14.5px}
   .side-min .sidebar :is(a,.cl,.brand,.profile){justify-content:center;padding-left:0;padding-right:0}
   .side-min .cl svg{transform:rotate(180deg)}
 }
+
+/* SmartBoard buttons: icon tiles, soft highlight for the open page */
+.sidebar nav a,.sidebar .sb-bottom>a{height:46px;font-size:14px;font-weight:600}
+.sidebar nav a svg,.sidebar .sb-bottom>a svg{box-sizing:content-box;padding:7px;border-radius:9px;background:var(--mint);transition:background .2s,color .2s}
+.sidebar nav a:hover svg{background:var(--sage)}
+.sidebar nav a.on,[data-theme=dark] .sidebar nav a.on{background:var(--lime);color:var(--forest);box-shadow:none}
+.sidebar nav a.on svg{background:var(--accent);color:#fff}
+.side-min .sidebar nav a.on{background:transparent}
