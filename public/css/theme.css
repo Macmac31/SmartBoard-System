@@ -105,3 +105,13 @@ body{font-size:14.5px}
 #app .um button{display:block;width:100%;margin-top:4px;padding:11px 12px;text-align:left;background:transparent;border:0;box-shadow:none;color:var(--ink);font-size:13.5px}
 #app .um button:hover{background:var(--soft)}
 #app .um button.out{color:var(--r)}
+
+/* account chip: photo, name, role and arrow */
+.hd .ha>span:last-of-type{align-items:center;gap:10px;padding:4px 14px 4px 4px;border:1px solid var(--b);border-radius:999px;background:var(--soft);transition:border-color .2s,box-shadow .2s}
+.hd .ha>span:last-of-type:hover{border-color:var(--lime2);box-shadow:0 4px 14px #1b2d261a}
+.who{line-height:1.2;max-width:150px}
+.who b,.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{color:var(--mut);font-size:11px;text-transform:capitalize}
+.chev{transition:transform .25s;color:var(--mut)}
+.ha:has(.um) .chev{transform:rotate(180deg)}
+@media(max-width:640px){.who{display:none}.hd .ha>span:last-of-type{gap:4px;padding-right:8px}}

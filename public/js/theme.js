@@ -60,3 +60,17 @@ document.addEventListener('click',function(e){
 },true);   // runs before the photo's old "open profile" click
 document.addEventListener('keydown',function(e){if(e.key=='Escape')close()});
 })();
+
+// account chip: add name, role and arrow beside the photo
+(function(){
+function mount(){
+  var c=document.querySelector('.hd .ha > span:last-of-type');
+  if(!c||c.querySelector('.who')||!U)return;
+  var w=document.createElement('div');w.className='who';w.innerHTML='<b></b><small></small>';
+  w.firstChild.textContent=U.n;w.lastChild.textContent=U.r;c.appendChild(w);
+  c.insertAdjacentHTML('beforeend','<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  c.title='Account menu';c.tabIndex=0;c.setAttribute('role','button');
+  c.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();c.click()}};
+}
+document.addEventListener('DOMContentLoaded',function(){new MutationObserver(mount).observe(document.getElementById('app'),{childList:true});mount()});
+})();
