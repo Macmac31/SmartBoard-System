@@ -82,3 +82,14 @@ body{font-size:14.5px}
 .sidebar nav a.on,[data-theme=dark] .sidebar nav a.on{background:var(--lime);color:var(--forest);box-shadow:none}
 .sidebar nav a.on svg{background:var(--accent);color:#fff}
 .side-min .sidebar nav a.on{background:transparent}
+
+/* SmartBoard header: deep green band */
+@media screen{
+  .hd,[data-theme=dark] .hd{background:#244a3f;border-bottom:3px solid #dba179}
+  .hd .prop small{color:#b9d3c9}.hd .prop strong{color:#fff;font-size:15px}
+  .hd :is(.tt,.bell,.menu-btn,.gs),[data-theme=dark] .hd :is(.tt,.bell,.menu-btn,.gs){background:#ffffff17;border:1px solid #ffffff30;color:#fff}
+  .hd button.tt:hover:not(:disabled),.hd .bell:hover:not(:disabled){background:#ffffff2b;color:#fff}
+  .hd .gs input{color:#fff}.hd .gs input::placeholder{color:#c4d8d0}
+  .hd .pb,[data-theme=dark] .hd .pb{background:#dba179;color:#2b1a0e;box-shadow:none}
+  .hd button.pb:hover:not(:disabled){background:#e8b690}
+}
