@@ -41,3 +41,22 @@ function mount(){
 }
 document.addEventListener('DOMContentLoaded',function(){new MutationObserver(mount).observe(document.getElementById('app'),{childList:true});mount()});
 })();
+
+// account menu: click your photo at the top right
+(function(){
+function close(){var m=document.querySelector('.um');if(m)m.remove()}
+document.addEventListener('click',function(e){
+  var av=e.target.closest('.hd .ha > span:last-of-type');
+  if(!av){if(!e.target.closest('.um'))close();return}
+  e.stopPropagation();e.preventDefault();
+  if(document.querySelector('.um'))return close();
+  var m=document.createElement('div');m.className='um';
+  m.innerHTML='<p><b></b><small></small></p><button type="button">My profile</button><button type="button" class="out">Log out</button>';
+  m.querySelector('b').textContent=U.n;m.querySelector('small').textContent=U.r;
+  var b=m.querySelectorAll('button');
+  b[0].onclick=function(){close();page='profile';R()};
+  b[1].onclick=function(){close();logout()};
+  av.parentNode.appendChild(m);
+},true);   // runs before the photo's old "open profile" click
+document.addEventListener('keydown',function(e){if(e.key=='Escape')close()});
+})();
