@@ -26,12 +26,8 @@ window.setTheme=function(k,el){
     try{sys?localStorage.removeItem('sb_theme'):localStorage.setItem('sb_theme',k)}catch(e){}
     var b=document.querySelector('.tt');if(b)label(b)}
   reveal(t==H.dataset.theme?null:el,change)};
-window.setAccent=function(k){H.dataset.accent=k;try{localStorage.setItem('sb_accent',k)}catch(e){}
-  document.querySelectorAll('.sw').forEach(function(s){s.classList.toggle('on',s.dataset.k==k)})};
-try{if(localStorage.getItem('sb_fx')=='off')H.dataset.fx='off'}catch(e){}
-window.setFx=function(){var off=H.dataset.fx!='off';off?H.dataset.fx='off':H.removeAttribute('data-fx');
-  try{localStorage.setItem('sb_fx',off?'off':'on')}catch(e){}
-  var b=document.querySelector('.fxb');if(b)b.setAttribute('aria-pressed',!off)};
+window.setAccent=function(k,el){H.dataset.accent=k;try{localStorage.setItem('sb_accent',k)}catch(e){}
+  el.parentNode.querySelectorAll('.sw').forEach(function(s){s.classList.toggle('on',s==el)})};
 window.pwMeter=function(i){var v=i.value,n=(v.length>=6)+(v.length>=10)+/\d/.test(v)+/[^A-Za-z0-9]/.test(v);document.getElementById('pwm').style.width=n*25+'%'};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(H.hasAttribute('data-sys')){H.dataset.theme=e.matches?'dark':'light';var b=document.querySelector('.tt');if(b)label(b)}});
 // view.js redraws #app often, so put the button back after every redraw

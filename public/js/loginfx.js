@@ -34,7 +34,7 @@ function frame(){
   requestAnimationFrame(frame);
 }
 function mount(){
-  if(run||document.documentElement.dataset.fx=='off'||!document.querySelector('.auth'))return;
+  if(run||!document.querySelector('.auth'))return;
   if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');
     c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5';
     document.body.appendChild(c);g=c.getContext('2d');addEventListener('resize',size)}
