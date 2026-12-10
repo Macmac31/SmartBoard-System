@@ -1,0 +1,57 @@
+/* SmartBoard theme: modern layout, light/dark mode, animations. Load AFTER portal.css */
+:root{--surface:#fff;--soft:#f7f8f7;--accent:#315f53;color-scheme:light}
+.card,.stat{border-radius:18px;box-shadow:0 1px 2px #1b2d260a}
+.card{transition:box-shadow .25s,background .3s,border-color .3s}.card:hover{box-shadow:0 12px 32px #1b2d2612}
+@media(min-width:901px){.sidebar{top:12px;height:calc(100vh - 24px);margin:12px 0 12px 12px;border:1px solid var(--b);border-radius:20px}}
+.sidebar a,button,input,select{border-radius:11px}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),#4fa98a24,transparent 70%)}
+.stat:hover:after{opacity:1}
+.tt{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none;background:var(--surface);color:var(--ink);border:1px solid var(--b);box-shadow:none;font-size:16px}
+button.tt:hover:not(:disabled){background:var(--soft)}
+.auth .tt{position:fixed;top:16px;right:16px}
+
+@keyframes sbDraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@property --sw{syntax:'<angle>';inherits:false;initial-value:360deg}
+@keyframes sbSweep{from{--sw:0deg}to{--sw:360deg}}
+.wrap.pgin svg path[fill=none][stroke="#315f53"]{stroke-dasharray:1400;animation:sbDraw 1.8s .2s ease-out backwards}
+.wrap.pgin svg path[fill^=url],.wrap.pgin svg circle[r="4.5"]{animation:sbFade .8s .8s backwards}
+.wrap.pgin .dn{mask:conic-gradient(#000 var(--sw),#0000 0);animation:sbSweep 1.1s .25s ease-out backwards}
+.wrap.pgin tr{animation:sbFade .5s .3s backwards}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media screen{
+:root[data-theme=dark]{color-scheme:dark;--surface:#171c1f;--soft:#1e2528;--bg:#0e1113;--b:#2a3236;--ink:#e7ecea;--mut:#93a09b;--forest:#7cc7ae;--forest2:#9ad6c1;--accent:#2f7a65;--lime:#1d3029;--lime2:#5fae93;--mint:#222a2d;--sage:#24302c}
+[data-theme=dark] :is(.card,.stat,.sidebar,.cal,input,select,textarea,.gs,.bell,.menu-btn,.dn div){background:var(--surface);color:var(--ink);border-color:var(--b)}
+[data-theme=dark] .gs input{background:transparent}
+[data-theme=dark] .hd{background:#0e1113cc}
+[data-theme=dark] :is(th,.ch,.cr,tr:hover td,.help-card,.tabs,.sidebar a:hover,.td){background:var(--soft)}
+[data-theme=dark] :is(th,td,.ch,.cr,.cc){border-color:var(--b)}
+[data-theme=dark] :is(td,label,.lk,.sidebar a){color:#b9c4c0}
+[data-theme=dark] :is(button,.sidebar nav a.on){background:var(--accent);color:#fff}
+[data-theme=dark] :is(button.s,button.tt,.bell,.menu-btn){background:var(--soft);color:var(--ink);border:1px solid var(--b)}
+[data-theme=dark] button.d{background:#3a2420;color:#f0a391}
+[data-theme=dark] .tabs button{background:transparent;color:var(--mut)}
+[data-theme=dark] .tabs button.on{background:var(--surface);color:var(--ink)}
+[data-theme=dark] .mi.coral,[data-theme=dark] .Overdue{background:#3a2420;color:#f0a391}
+[data-theme=dark] .mi.green,[data-theme=dark] .Paid{background:#1b3329;color:#85d3ae}
+[data-theme=dark] .mi.purple,[data-theme=dark] .Occupied{background:#292640;color:#b7b0e8}
+[data-theme=dark] .mi.gold,[data-theme=dark] .Unpaid{background:#382b1d;color:#e8bd86}
+[data-theme=dark] :is(.Vacant,.cb,.cb.o,.av){background:#253035;color:#c3d3cd}
+[data-theme=dark] svg path[stroke="#315f53"],[data-theme=dark] svg circle[stroke="#315f53"]{stroke:#7cc7ae}
+[data-theme=dark] svg circle[fill="#fff"]{fill:var(--surface)}
+[data-theme=dark] svg text{fill:var(--mut)}
+}
+
+/* mobile fixes */
+@media (max-width:900px){
+  input,select,textarea,.gs input{font-size:16px}
+  button.sm{min-height:40px;padding:8px 14px}
+  .sidebar{height:100dvh}
+  .ah .bm.lg{width:96px!important;height:96px!important}
+}
+@media (max-width:480px){
+  .hd{padding:0 10px;gap:8px}
+  .ha{gap:6px;margin-left:auto}
+  .prop{display:none}
+}
