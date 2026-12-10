@@ -10,7 +10,7 @@ module.exports = {
   setAvatar: (id, img) => q('INSERT INTO user_avatars (user_id, image) VALUES (?,?) ON DUPLICATE KEY UPDATE image=VALUES(image)', [id, img]),
   removeAvatar: id => q('DELETE FROM user_avatars WHERE user_id=?', [id]),
   findById: async id => (await q(USER + ' WHERE id=?', [id]))[0],
-  all: () => q(USER + ' ORDER BY id'),
+  all: () => q(PROFILE + ' ORDER BY u.id'),   // owner only: includes contact details and picture
   findAuthByUsername: async u => (await q('SELECT id, password_hash FROM users WHERE username=?', [u]))[0],
   tenantTaken: async tid => (await q('SELECT 1 FROM users WHERE tenant_id=?', [tid])).length > 0,
   usernameTaken: async u => (await q('SELECT 1 FROM users WHERE username=?', [u])).length > 0,
