@@ -196,3 +196,18 @@ body{font-size:14.5px}
 .side-min .nb{display:none}.side-min .tsw{grid-template-columns:1fr}
 @media(min-width:901px){#app .sidebar{background:transparent;border:0;border-radius:0}}
 @media(max-width:900px){#app .sidebar{background:var(--bg)}}
+
+/* Logo card, sliding theme pill and icon spin */
+.sidebar .brand{margin:0;padding:10px 12px;background:var(--surface);border:1px solid var(--b);border-radius:20px;box-shadow:0 6px 18px #1b2d260d}
+.tsw{position:relative}
+.tsw::before{content:"";position:absolute;top:6px;left:calc(25% - 8px);width:22px;height:46px;border-radius:99px;background:var(--ink);transition:left .45s cubic-bezier(.34,1.56,.64,1),top .45s cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark] .tsw::before{left:calc(75% - 14px)}
+#app .tsw button{position:relative;background:transparent}
+:root[data-theme=light] #app .tsw .tl,:root[data-theme=dark] #app .tsw .td2{background:transparent}
+.tsw svg{transition:transform .6s}
+:root[data-theme=light] .tsw .tl svg{transform:rotate(180deg)}
+:root[data-theme=dark] .tsw .td2 svg{transform:rotate(-25deg) scale(1.15)}
+.side-min .tsw::before{left:calc(50% - 11px)}
+.side-min[data-theme=dark] .tsw::before{top:56px}
+.side-min .sidebar .brand{padding:8px 0}
+@media(prefers-reduced-motion:reduce){.tsw::before,.tsw svg{transition:none}}
