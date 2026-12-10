@@ -8,7 +8,9 @@ var pl=b.querySelector('.mp-icon-play'),pa=b.querySelector('.mp-icon-pause');if(
 function fadeTo(v){clearInterval(fadeTo.t);fadeTo.t=setInterval(function(){var d=v-A.volume;if(Math.abs(d)<.03){A.volume=v;clearInterval(fadeTo.t)}else A.volume=Math.max(0,Math.min(1,A.volume+Math.sign(d)*.04))},100)}
 function soundOn(fade){A.muted=false;A.volume=fade?0:TARGET;var r=A.play();(r&&r.then?r:Promise.resolve()).then(function(){setMusicUI(true);if(fade)fadeTo(TARGET)}).catch(function(){A.muted=true;A.play().catch(function(){});setMusicUI(false)})}
 function toggleMusic(){if(!A)return;musicTouched=true;if(on()){A.muted=true;setMusicUI(false)}else soundOn(false)}
-function onFirstGesture(fn){var go=function(e){if(e&&e.target&&e.target.closest&&e.target.closest('.music-player'))return;EV.forEach(function(t){window.removeEventListener(t,go,true)});if(!musicTouched)fn()};EV.forEach(function(t){window.addEventListener(t,go,true)})}
+function onFirstGesture(fn){var done=function(){EV.forEach(function(t){window.removeEventListener(t,go,true)})},go=function(e){if(e&&e.target&&e.target.closest&&e.target.closest('.music-player'))return;
+/* keep listening until sound really plays: a swipe does not count as a tap on phones */
+if(musicTouched||on())return done();fn()};EV.forEach(function(t){window.addEventListener(t,go,true)})}
 var autoArmed=false;
 function silentStart(){autoArmed=false;A.muted=true;A.play().catch(function(){});setMusicUI(false);onFirstGesture(function(){soundOn(true)})}
 function autoStart(){
