@@ -9,3 +9,17 @@
   ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach(function (ev) {
     window.addEventListener(ev, bump, { passive: true, capture: true });
   });
+function hide() { if (bar) { bar.remove(); bar = null; } }
+
+  function show(secs) {
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.setAttribute('role', 'alert');
+      bar.className = 'nop';
+      bar.style.cssText = 'position:fixed;left:50%;top:16px;translate:-50% 0;z-index:100;background:#274f45;color:#fff;' +
+        'padding:12px 16px;border-radius:10px;font:600 13px "DM Sans",sans-serif;box-shadow:0 10px 30px #17251f55;' +
+        'display:flex;align-items:center;gap:14px;max-width:92vw';
+      bar.innerHTML = '<span></span><button type="button" style="padding:6px 12px;font-size:12px;background:#fff;color:#274f45;border:0;border-radius:7px;cursor:pointer;font-weight:700">Stay signed in</button>';
+      bar.querySelector('button').onclick = function () { last = Date.now(); hide(); };
+      document.body.appendChild(bar);
+    }
