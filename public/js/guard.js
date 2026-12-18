@@ -11,12 +11,18 @@
 
   // 2) Try to swallow Ctrl+W / Cmd+W (works in installed PWA / some fullscreen cases)
   document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'w' || e.key === 'W') && (e.key === 'u' || e.key === 'U')) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'w' || e.key === 'W') || (e.key === 'd' || e.key === 'D')) {
       e.preventDefault();
       e.stopPropagation();
     }
   }, true);
 
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'u' || e.key === 'U')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
   // 3) Ask for confirmation before closing/leaving the tab
   window.addEventListener('beforeunload', function (e) {
     e.preventDefault();
