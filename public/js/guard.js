@@ -11,7 +11,7 @@
 
   // 2) Try to swallow Ctrl+W / Cmd+W (works in installed PWA / some fullscreen cases)
   document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'w' || e.key === 'W') && (e.key === 'u' || e.key === 'U')) {
       e.preventDefault();
       e.stopPropagation();
     }
