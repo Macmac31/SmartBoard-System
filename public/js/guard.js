@@ -13,3 +13,11 @@
       e.stopPropagation();
     }
   }, true);
+
+  // 3) Ask for confirmation before closing/leaving the tab
+  window.addEventListener('beforeunload', function (e) {
+    e.preventDefault();
+    e.returnValue = '';
+    return '';
+  });
+})();
