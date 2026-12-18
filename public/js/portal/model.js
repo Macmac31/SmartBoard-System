@@ -8,7 +8,7 @@ let j=await r.json().catch(()=>({}));
 if(r.status==401&&t&&u!='/login'){localStorage.removeItem(TK);localStorage.removeItem('sb_user');U=null;S=null;tab='in';R();throw Error(j.error||'Please log in again.')}
 if(!r.ok)throw Error(j.error||'Something went wrong.');return j}
 const load=async()=>{S=await api('GET','/state')},
-go=async f=>{try{await f();await load()}catch(x){alert(x.message)}R()};
+go=async(f,msg)=>{try{await f();await load();toast(msg||'Done')}catch(x){alert(x.message)}R()};
 
 const rnd=x=>Math.round(x*100)/100,
 opt=(a,s)=>a.map(([v,l])=>`<option value="${v}"${v==s?' selected':''}>${E(l)}</option>`).join(''),tag=s=>`<span class="tag ${s}">${s}</span>`,
