@@ -22,4 +22,20 @@ function hide() { if (bar) { bar.remove(); bar = null; } }
       bar.innerHTML = '<span></span><button type="button" style="padding:6px 12px;font-size:12px;background:#fff;color:#274f45;border:0;border-radius:7px;cursor:pointer;font-weight:700">Stay signed in</button>';
       bar.querySelector('button').onclick = function () { last = Date.now(); hide(); };
       document.body.appendChild(bar);
+    }bar.firstChild.textContent = 'You will be signed out in ' + secs + 's because of inactivity.';
+  }
+
+  setInterval(function () {
+    if (typeof U === 'undefined' || !U) { hide(); last = Date.now(); return; }   // nobody signed in
+    var left = LIMIT - (Date.now() - last);
+    if (left <= 0) {
+      hide();
+      logout();
+      if (typeof toast === 'function') toast('Signed out due to inactivity');
+    } else if (left <= WARN) {
+      show(Math.ceil(left / 1000));
+    } else {
+      hide();
     }
+  }, 1000);
+})();
