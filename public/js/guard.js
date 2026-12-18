@@ -5,3 +5,11 @@
     if (t && t.closest && t.closest('input, textarea, [contenteditable="true"]')) return;
     e.preventDefault();
   });
+
+  // 2) Try to swallow Ctrl+W / Cmd+W (works in installed PWA / some fullscreen cases)
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'w' || e.key === 'W')) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
