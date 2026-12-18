@@ -1,3 +1,6 @@
+/* guard.js - blocks right-click and asks before the tab is closed (Ctrl+W)
+   Note: browsers reserve Ctrl+W/Ctrl+T/Ctrl+N, so a page can't truly cancel them.
+   The beforeunload prompt is the only reliable way to stop an accidental close. */
 (function () {
   // 1) Disable right-click (still allowed inside text fields so paste works)
   document.addEventListener('contextmenu', function (e) {
